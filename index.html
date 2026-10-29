@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yi Lai</title>
+<meta name="description" content="Yi Lai — Computer Science undergraduate at NTU Singapore working on low-resource speech recognition and synthesis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fbfaf7;
+  --surface: #ffffff;
+  --text: #1d1d1f;
+  --muted: #5f6368;
+  --faint: #8a8f98;
+  --line: #e6e3dc;
+  --accent: #1f5f8b;
+  --accent-soft: #e8f0f6;
+  --chip: #f1efe9;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121315;
+    --surface: #1a1c1f;
+    --text: #e8e6e1;
+    --muted: #a7abb1;
+    --faint: #7d828a;
+    --line: #2b2e33;
+    --accent: #7fb6dc;
+    --accent-soft: #1d2c38;
+    --chip: #23262a;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121315;
+  --surface: #1a1c1f;
+  --text: #e8e6e1;
+  --muted: #a7abb1;
+  --faint: #7d828a;
+  --line: #2b2e33;
+  --accent: #7fb6dc;
+  --accent-soft: #1d2c38;
+  --chip: #23262a;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.65 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner {
+  max-width: 880px; margin: 0 auto; padding: 12px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.nav-name { font-weight: 600; color: var(--text); }
+.nav-links { display: flex; gap: 20px; font-size: 14px; }
+.nav-links a { color: var(--muted); }
+.nav-links a:hover { color: var(--text); text-decoration: none; }
+
+main { max-width: 880px; margin: 0 auto; padding: 0 24px 80px; }
+
+.hero { display: grid; grid-template-columns: 112px 1fr; gap: 32px; align-items: start; padding: 64px 0 40px; }
+.avatar {
+  width: 112px; height: 112px; border-radius: 50%;
+  background: var(--accent-soft); color: var(--accent);
+  display: grid; place-items: center;
+  font: 600 40px/1 "Source Serif 4", Georgia, serif;
+}
+h1 { font: 600 40px/1.15 "Source Serif 4", Georgia, serif; margin: 0 0 8px; letter-spacing: -0.01em; }
+.role { color: var(--muted); margin: 0 0 18px; }
+.question {
+  border-left: 3px solid var(--accent);
+  padding: 4px 0 4px 16px; margin: 0 0 20px;
+  font: 500 19px/1.5 "Source Serif 4", Georgia, serif;
+}
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); color: var(--text); font-size: 14px; font-weight: 500;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+section { padding-top: 48px; }
+h2 {
+  font: 600 13px/1 Inter, sans-serif; text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--faint); margin: 0 0 20px; padding-bottom: 10px; border-bottom: 1px solid var(--line);
+}
+p { margin: 0 0 14px; }
+.lead { font-size: 17px; }
+
+.interests { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.interest { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.interest b { display: block; font-weight: 600; margin-bottom: 2px; }
+.interest span { color: var(--muted); font-size: 14px; }
+
+.cards { display: grid; gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
+.card-head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+.card h3 { margin: 0; font-size: 17px; font-weight: 600; }
+.when { color: var(--faint); font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.where { color: var(--muted); font-size: 14px; margin: 2px 0 10px; }
+.card ul { margin: 0; padding-left: 18px; }
+.card li { margin-bottom: 4px; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.stat { background: var(--accent-soft); color: var(--accent); border-radius: 6px; padding: 3px 9px; font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.tag { background: var(--chip); color: var(--muted); border-radius: 6px; padding: 2px 8px; font-size: 12.5px; }
+.card-links { margin-top: 10px; font-size: 14px; }
+
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+.timeline li:last-child { border-bottom: 0; }
+.timeline .when { padding-top: 2px; }
+.timeline b { font-weight: 600; }
+.timeline span { color: var(--muted); font-size: 14px; display: block; }
+
+.pubs { list-style: none; margin: 0; padding: 0; }
+.pubs li { padding: 12px 0; border-bottom: 1px dashed var(--line); }
+.pubs li:last-child { border-bottom: 0; }
+.pubs .title { font-weight: 600; display: block; }
+.pubs .meta { color: var(--muted); font-size: 14px; }
+.me { color: var(--text); font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+
+.edu { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; }
+.courses { color: var(--muted); font-size: 14px; grid-column: 1 / -1; margin-top: 6px; }
+
+.skills { display: grid; grid-template-columns: 150px 1fr; gap: 10px 16px; font-size: 15px; }
+.skills dt { font-weight: 600; }
+.skills dd { margin: 0; color: var(--muted); }
+
+footer { max-width: 880px; margin: 0 auto; padding: 24px; color: var(--faint); font-size: 13px; border-top: 1px solid var(--line); }
+
+@media (max-width: 640px) {
+  .nav-links { display: none; }
+  main { padding: 0 16px 64px; }
+  .nav-inner { padding: 12px 16px; }
+  .hero { grid-template-columns: 1fr; gap: 20px; padding-top: 40px; }
+  .avatar { width: 80px; height: 80px; font-size: 30px; }
+  h1 { font-size: 32px; }
+  .interests { grid-template-columns: 1fr; }
+  .timeline li, .skills { grid-template-columns: 1fr; gap: 2px; }
+  .skills dd { margin-bottom: 8px; }
+  .card { padding: 16px; }
+  .when { white-space: normal; }
+  footer { padding: 24px 16px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-name" href="#top">Yi Lai</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Research</a>
+      <a href="#experience">Experience</a>
+      <a href="#publications">Publications</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+  <header class="hero">
+    <div class="avatar" aria-hidden="true">YL</div>
+    <div>
+      <h1>Yi Lai</h1>
+      <p class="role">Final-year Computer Science undergraduate · Nanyang Technological University, Singapore</p>
+      <p class="question">When human annotation is scarce, when can a model's own signals be trusted, and how should they be calibrated?</p>
+      <div class="links">
+        <a class="btn" href="mailto:18190587516@163.com">Email</a>
+        <a class="btn" href="https://github.com/CradleStrife">GitHub</a>
+        <a class="btn" href="https://arxiv.org/abs/2606.19703">arXiv</a>
+        <!-- <a class="btn" href="cv.pdf">CV</a> -->
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <h2>About</h2>
+    <p class="lead">I work on speech recognition and synthesis for low-resource languages and accents. My final-year project, supervised by <a href="https://aseschng.github.io/default.html">Prof. Chng Eng Siong</a> in NTU's Speech and Language Laboratory, studies how to select training data for ASR adaptation when transcription budgets are small.</p>
+    <p>This interest started in industry. At iFLYTEK I ran a multilingual TTS data pipeline on Urdu, Pashto and English, then replaced manual quality scoring with preference pairs labelled automatically from alignment and recognition confidence. It worked, but the thresholds were set by hand, and I could not say whether they would hold in another language. That open question is what I want to study in graduate school.</p>
+    <p>Earlier, I worked on voice-driven visualization and human–AI interaction with Asst Prof. Wang Yong, and on full-stack research software with Assoc Prof. Hui Siu Cheung.</p>
+  </section>
+
+  <section id="interests">
+    <h2>Research Interests</h2>
+    <div class="interests">
+      <div class="interest"><b>Low-resource speech</b><span>ASR adaptation and TTS for under-resourced languages and accents</span></div>
+      <div class="interest"><b>Data selection under budgets</b><span>Using a model's own confidence and representations to decide what to label</span></div>
+      <div class="interest"><b>Annotation-free quality signals</b><span>Calibrating automatic preference data (DPO) for speech generation</span></div>
+      <div class="interest"><b>Human–AI interaction</b><span>Voice and LLM interfaces for data visualization</span></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Selected Research &amp; Projects</h2>
+    <div class="cards">
+
+      <article class="card">
+        <div class="card-head"><h3>Budget-Limited Data Selection for ASR Adaptation</h3><span class="when">Aug 2026 – present</span></div>
+        <p class="where">Final-year project · Speech and Language Laboratory, NTU · Supervisor: Prof. Chng Eng Siong</p>
+        <ul>
+          <li>Studying whether the adapted model's own signals can choose which audio to transcribe under a fixed budget, within the NTU–WeBank Speech-LLM project.</li>
+          <li>Benchmarked MERaLiON, Qwen and Whisper on WeBank, YouTube and GigaSpeech2. When early selection methods did not beat the zero-shot baseline, I reproduced a published accented-English study end to end before returning to the target data.</li>
+          <li>On AESRC2020 with Whisper-small, confidence-based selection beat random selection and the ranking of methods matched the original paper.</li>
+        </ul>
+        <div class="stats"><span class="stat">109 training runs</span><span class="stat">−8.6% WER vs. random (2 h)</span><span class="stat">−13.3% WER vs. random (5 h)</span></div>
+        <div class="tags"><span class="tag">Whisper</span><span class="tag">Active data selection</span><span class="tag">Accented ASR</span><span class="tag">HPC (NSCC)</span></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>Zero-Shot Contextual Biasing for Singapore Named Entities</h3><span class="when">Oct 2026</span></div>
+        <p class="where">Speech and Language Laboratory, NTU</p>
+        <ul>
+          <li>Implemented the lab's synthetic multi-pronunciation hotword method with trie-based decoding for local roads, stations, schools and public figures.</li>
+          <li>Built the data pipeline from open government data: LLM sentence generation, multi-engine TTS, and noise, reverberation and telephone-channel augmentation.</li>
+          <li>Found and fixed a beam-search failure that repeatedly appended the same hotword at the end of an utterance.</li>
+        </ul>
+        <div class="stats"><span class="stat">2,132 entities</span><span class="stat">Hotword accuracy 31.6% → 77.8%</span><span class="stat">WER 8.55 → 3.63</span><span class="stat">LibriSpeech unchanged</span></div>
+        <div class="tags"><span class="tag">Contextual biasing</span><span class="tag">Synthetic data</span><span class="tag">Singapore English</span></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>Multilingual TTS Data Pipeline &amp; Automated Preference Labelling</h3><span class="when">Dec 2025 – May 2026</span></div>
+        <p class="where">iFLYTEK · Assistant Research Algorithm Engineer (credited as NTU Professional Internship)</p>
+        <ul>
+          <li>Ran the full data-production pipeline (resampling, prosody annotation, VQ codes, x-vectors, MFA phoneme durations, LMDB packing) on Urdu, Pashto and English.</li>
+          <li>Adapted phoneme maps, vowel inventories and alignment templates per language, and traced silent forced-alignment failures that corrupted labels without raising errors.</li>
+          <li>Replaced manual scoring with automated DPO labelling: forced alignment (BFA) and auxiliary-ASR confidence split synthesized speech into preference pairs using two thresholds.</li>
+        </ul>
+        <div class="stats"><span class="stat">~100 h training-ready data</span><span class="stat">3 languages</span><span class="stat">280 test cases · 23 categories</span></div>
+        <div class="tags"><span class="tag">TTS</span><span class="tag">Forced alignment</span><span class="tag">DPO</span><span class="tag">Low-resource languages</span></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>SpeechViz: LLM-Powered Voice-Driven Data Visualization</h3><span class="when">Sep 2024 – Apr 2025</span></div>
+        <p class="where">Undergraduate researcher · NTU · Supervisor: Asst Prof. Wang Yong</p>
+        <ul>
+          <li>Built the pipeline from speech recognition and LLM intent parsing to chart manipulation, with multi-turn interaction and silence detection.</li>
+          <li>Helped design a unified channel–field mapping so that voice commands work on arbitrary uploaded datasets across bar, scatter and pie charts.</li>
+        </ul>
+        <div class="tags"><span class="tag">Web Speech API</span><span class="tag">LLM</span><span class="tag">Vega-Lite</span><span class="tag">MobX</span></div>
+        <div class="card-links"><a href="https://github.com/CradleStrife/SpeechViz_VIS-25">Code →</a></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>Vibe Coding for Visualization Implementation</h3><span class="when">Mar 2026 – present</span></div>
+        <p class="where">Co-author · NTU · Supervisor: Asst Prof. Wang Yong</p>
+        <ul>
+          <li>Empirical HCI study of how people with varying D3 expertise use AI vibe-coding tools to build visualizations.</li>
+          <li>Reviewed prompt labels and interview themes, and co-developed design implications for element-anchored editing and multimodal interaction.</li>
+        </ul>
+        <div class="stats"><span class="stat">16 participants</span><span class="stat">295 prompts</span><span class="stat">16 interview transcripts</span></div>
+        <div class="card-links"><a href="https://arxiv.org/abs/2606.19703">Paper →</a></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>Interactive Pathogen Tracking for Food Safety</h3><span class="when">2024 – 2025</span></div>
+        <p class="where">URECA undergraduate research · SPIRIT project with the Singapore Food Agency · Supervisor: Assoc Prof. Hui Siu Cheung</p>
+        <ul>
+          <li>Turned an existing pathogen-tracking platform into an interactive analysis tool for food-safety officers, with clickable content units, multi-attribute filtering, maps and trend views.</li>
+          <li>Wrote a data-standardization pipeline, indexed it in Elasticsearch, and deployed the system with Docker on AWS.</li>
+        </ul>
+        <div class="tags"><span class="tag">Vue.js</span><span class="tag">ECharts</span><span class="tag">Elasticsearch</span><span class="tag">Docker</span><span class="tag">AWS</span></div>
+        <div class="card-links"><a href="https://github.com/CradleStrife/SFA_self">Code →</a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <ul class="timeline">
+      <li><span class="when">Aug 2026 – present</span><div><b>Final-year project, Speech and Language Laboratory</b><span>NTU · Prof. Chng Eng Siong</span></div></li>
+      <li><span class="when">Mar 2026 – present</span><div><b>Undergraduate researcher, Vibe Coding study</b><span>NTU · Asst Prof. Wang Yong</span></div></li>
+      <li><span class="when">Dec 2025 – May 2026</span><div><b>Assistant Research Algorithm Engineer, iFLYTEK</b><span>Multilingual TTS data and automated preference labelling</span></div></li>
+      <li><span class="when">Jun 2025 – Aug 2025</span><div><b>AI Intern, Alibaba International Digital Technology</b><span>Language-guided image segmentation with Florence-2 and SAM 2; ComfyUI workflows</span></div></li>
+      <li><span class="when">Sep 2024 – Apr 2025</span><div><b>Undergraduate researcher, SpeechViz</b><span>NTU · Asst Prof. Wang Yong</span></div></li>
+      <li><span class="when">2024 – 2025</span><div><b>URECA researcher &amp; full-stack developer, SPIRIT</b><span>NTU and Singapore Food Agency · Assoc Prof. Hui Siu Cheung</span></div></li>
+      <li><span class="when">Jun 2024 – Sep 2024</span><div><b>GUC Summer Research Program</b><span>The University of Tokyo</span></div></li>
+    </ul>
+  </section>
+
+  <section id="publications">
+    <h2>Publications &amp; Preprints</h2>
+    <ul class="pubs">
+      <li>
+        <a class="title" href="https://arxiv.org/abs/2606.19703">Vibe Coding for Visualization Implementation: An Empirical Study of Practices and Challenges</a>
+        <span class="meta">Z. Sun, X. Wen, F. Wang, C. Liu, <span class="me">Y. Lai</span>, C. Hurter, Y. Wang · arXiv:2606.19703, 2026</span>
+      </li>
+      <li>
+        <a class="title" href="https://doi.org/10.3390/jmse14141333">A Review of Medium–Long-Term Wind Energy Projection</a>
+        <span class="meta"><span class="me">Y. Lai</span>, C.-W. Zheng, F. Zhang, L. Wang, H. Cheng · Journal of Marine Science and Engineering 14(14), 1333, 2026</span>
+      </li>
+    </ul>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="edu">
+      <b>Nanyang Technological University, Singapore</b><span class="when">Aug 2023 – May 2027 (expected)</span>
+      <span>Bachelor of Computing (Honours) in Computer Science · CGPA 4.47 / 5.00</span>
+      <p class="courses">Selected coursework: Linear Algebra for Computing (A+), Probability &amp; Statistics for Computing (A+), Data Structures &amp; Algorithms (A), Software Engineering (A), Professional Internship (A+)</p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Speech</dt><dd>ASR fine-tuning and evaluation (Whisper, LoRA, WER/CER), data selection, contextual biasing, TTS data pipelines, forced alignment (MFA, BFA), VQ/FSQ features, x-vectors</dd>
+      <dt>Machine learning</dt><dd>PyTorch, Hugging Face Transformers, SFT, DPO preference-data construction, error analysis, Florence-2 / SAM 2</dd>
+      <dt>Systems &amp; web</dt><dd>Python, Java, JavaScript, Linux, GPU clusters, Docker, Git, AWS, Elasticsearch, Vue.js</dd>
+    </dl>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>I am applying to graduate programs for Fall 2027. The best way to reach me is by <a href="mailto:18190587516@163.com">email</a>. Code is on <a href="https://github.com/CradleStrife">GitHub</a>.</p>
+  </section>
+
+</main>
+
+<footer>© 2026 Yi Lai · Last updated October 2026</footer>
+
+</body>
+</html>
