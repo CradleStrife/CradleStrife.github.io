@@ -185,7 +185,7 @@ footer { max-width: 880px; margin: 0 auto; padding: 24px; color: var(--faint); f
       <p class="role">Final-year Computer Science undergraduate · Nanyang Technological University, Singapore</p>
       <p class="question">When human annotation is scarce, when can a model's own signals be trusted, and how should they be calibrated?</p>
       <div class="links">
-        <a class="btn" href="mailto:18190587516@163.com">Email</a>
+        <a class="btn" href="mailto:LAIY0038@e.ntu.edu.sg">Email</a>
         <a class="btn" href="https://github.com/CradleStrife">GitHub</a>
         <a class="btn" href="https://arxiv.org/abs/2606.19703">arXiv</a>
         <!-- <a class="btn" href="cv.pdf">CV</a> -->
@@ -195,8 +195,9 @@ footer { max-width: 880px; margin: 0 auto; padding: 24px; color: var(--faint); f
 
   <section id="about">
     <h2>About</h2>
-    <p class="lead">I work on speech recognition and synthesis for low-resource languages and accents. My final-year project, supervised by <a href="https://aseschng.github.io/default.html">Prof. Chng Eng Siong</a> in NTU's Speech and Language Laboratory, studies how to select training data for ASR adaptation when transcription budgets are small.</p>
+    <p class="lead">I work on speech recognition and synthesis for low-resource languages and accents, and on extending automatic quality signals from speech to audio-visual generation. My final-year project, supervised by <a href="https://aseschng.github.io/default.html">Prof. Chng Eng Siong</a> in NTU's Speech and Language Laboratory, studies how to select training data for ASR adaptation when transcription budgets are small.</p>
     <p>This interest started in industry. At iFLYTEK I ran a multilingual TTS data pipeline on Urdu, Pashto and English, then replaced manual quality scoring with preference pairs labelled automatically from alignment and recognition confidence. It worked, but the thresholds were set by hand, and I could not say whether they would hold in another language. That open question is what I want to study in graduate school.</p>
+    <p>The same question extends beyond speech. At Alibaba I built language-guided segmentation workflows with Florence-2 and SAM 2, and I am now drawn to audio-driven talking-head generation, where speech and vision meet: lip-sync networks and multimodal models increasingly stand in for human raters, yet they can be wrong, especially for languages they were not trained on.</p>
     <p>Earlier, I worked on voice-driven visualization and human–AI interaction with Asst Prof. Wang Yong, and on full-stack research software with Assoc Prof. Hui Siu Cheung.</p>
   </section>
 
@@ -205,8 +206,8 @@ footer { max-width: 880px; margin: 0 auto; padding: 24px; color: var(--faint); f
     <div class="interests">
       <div class="interest"><b>Low-resource speech</b><span>ASR adaptation and TTS for under-resourced languages and accents</span></div>
       <div class="interest"><b>Data selection under budgets</b><span>Using a model's own confidence and representations to decide what to label</span></div>
-      <div class="interest"><b>Annotation-free quality signals</b><span>Calibrating automatic preference data (DPO) for speech generation</span></div>
-      <div class="interest"><b>Human–AI interaction</b><span>Voice and LLM interfaces for data visualization</span></div>
+      <div class="interest"><b>Automatic quality signals</b><span>When automatic judges can replace human raters for preference data (DPO), in speech and video</span></div>
+      <div class="interest"><b>Audio-visual generation</b><span>Audio-driven talking heads: lip sync, identity and visual quality across languages</span></div>
     </div>
   </section>
 
@@ -248,6 +249,16 @@ footer { max-width: 880px; margin: 0 auto; padding: 24px; color: var(--faint); f
         </ul>
         <div class="stats"><span class="stat">~100 h training-ready data</span><span class="stat">3 languages</span><span class="stat">280 test cases · 23 categories</span></div>
         <div class="tags"><span class="tag">TTS</span><span class="tag">Forced alignment</span><span class="tag">DPO</span><span class="tag">Low-resource languages</span></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>Language-Guided Image Segmentation for Generative Editing</h3><span class="when">Jun 2025 – Aug 2025</span></div>
+        <p class="where">Alibaba International Digital Technology · AI Intern</p>
+        <ul>
+          <li>Built a segmentation workflow with Florence-2 and SAM 2 in which a natural-language instruction decides which objects to keep, remove or cut out from the background.</li>
+          <li>Integrated multimodal models into ComfyUI workflows for controllable image processing, and collected large-scale image data to support generative-model training and personalized product images.</li>
+        </ul>
+        <div class="tags"><span class="tag">Florence-2</span><span class="tag">SAM 2</span><span class="tag">ComfyUI</span><span class="tag">Image generation</span></div>
       </article>
 
       <article class="card">
@@ -326,19 +337,20 @@ footer { max-width: 880px; margin: 0 auto; padding: 24px; color: var(--faint); f
     <h2>Skills</h2>
     <dl class="skills">
       <dt>Speech</dt><dd>ASR fine-tuning and evaluation (Whisper, LoRA, WER/CER), data selection, contextual biasing, TTS data pipelines, forced alignment (MFA, BFA), VQ/FSQ features, x-vectors</dd>
-      <dt>Machine learning</dt><dd>PyTorch, Hugging Face Transformers, SFT, DPO preference-data construction, error analysis, Florence-2 / SAM 2</dd>
+      <dt>Vision &amp; multimodal</dt><dd>Florence-2, SAM 2, language-guided segmentation, ComfyUI generative workflows, image data pipelines</dd>
+      <dt>Machine learning</dt><dd>PyTorch, Hugging Face Transformers, SFT, DPO preference-data construction, error analysis</dd>
       <dt>Systems &amp; web</dt><dd>Python, Java, JavaScript, Linux, GPU clusters, Docker, Git, AWS, Elasticsearch, Vue.js</dd>
     </dl>
   </section>
 
   <section id="contact">
     <h2>Contact</h2>
-    <p>I am applying to graduate programs for Fall 2027. The best way to reach me is by <a href="mailto:18190587516@163.com">email</a>. Code is on <a href="https://github.com/CradleStrife">GitHub</a>.</p>
+    <p>I am applying to graduate programs for Fall 2027. The best way to reach me is by <a href="mailto:LAIY0038@e.ntu.edu.sg">email</a>. Code is on <a href="https://github.com/CradleStrife">GitHub</a>.</p>
   </section>
 
 </main>
 
-<footer>© 2026 Yi Lai · Last updated October 2026</footer>
+<footer>© 2026 Yi Lai · Last updated November 2026</footer>
 
 </body>
 </html>
